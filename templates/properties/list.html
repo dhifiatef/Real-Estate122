@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">All Properties</h1>
+  <a href="{% url 'property_create' %}" class="btn btn-success">+ Add Property</a>
+</div>
+{% if properties %}
+<div class="table-responsive">
+  <table class="table table-hover align-middle bg-white shadow-sm">
+    <thead class="table-light">
+      <tr>
+        <th>Location</th>
+        <th class="text-end">Area (sqm)</th>
+        <th class="text-end">Rooms</th>
+        <th class="text-end">Calculated Price</th>
+        <th class="text-end">Offered Price</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in properties %}
+      <tr>
+        <td>{{ p.location }}</td>
+        <td class="text-end">{{ p.area }}</td>
+        <td class="text-end">{{ p.rooms }}</td>
+        <td class="text-end">{{ p.calculated_price }}</td>
+        <td class="text-end">{{ p.offered_price }}</td>
+        <td>
+          {% if p.verdict == 'Good Deal' %}
+            <span class="badge bg-success">{{ p.verdict }}</span>
+          {% elif p.verdict == 'Too Expensive' %}
+            <span class="badge bg-danger">{{ p.verdict }}</span>
+          {% else %}
+            <span class="badge bg-warning text-dark">{{ p.verdict }}</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <div class="alert alert-info">No properties yet.</div>
+{% endif %}
+{% endblock %}
